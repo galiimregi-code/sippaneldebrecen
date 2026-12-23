@@ -3,7 +3,9 @@
                <script src="/retegrend/beagyazas.js" async></script>
    Kezdő nézet: data-nezet="fal | labazat | teto | padlo | valasz"  (üresen: teljes ház) */
 (function(){
-  var me=document.currentScript,base=new URL('.',me.src).href,frames=[];
+  var h=location.hostname.replace(/^www\./,''),sajat=['sippaneldebrecen.hu','siphazdebrecen.hu','localhost'],frames=[];
+  // gyorsitotarazo bovitmenyek (pl. WP Rocket) atkoltoztethetik ezt a fajlt, ezert nem a script cimebol dolgozunk
+  var base=sajat.indexOf(h)>-1?'/retegrend/':'https://sippaneldebrecen.hu/retegrend/';
   addEventListener('message',function(e){
     var h=e.data&&e.data.gvgRetegrend;if(typeof h!=='number'||h<200||h>4000)return;
     frames.forEach(function(f){if(f.contentWindow===e.source)f.style.height=h+'px'});
