@@ -57,7 +57,7 @@ li small{grid-column:2/-1;font-size:15px;line-height:1.4;color:var(--soft)}li .o
 const L=(n,d,k,c,t,o={})=>({n,d,k,c,t,...o});
 const GK=L('RF gipszkarton, két réteg','2 × 12,5 mm','gk2','#e79a9a','',{mm:25});
 let gkN=2;
-function setGk(n){gkN=n;for(const k of['fal','valasz'])for(const l of S[k].l)if(l.k==='gk2'||(l.k==='gk'))Object.assign(l,n===2?{n:'RF gipszkarton, két réteg',d:'2 × 12,5 mm',k:'gk2',mm:25}:{n:'RF gipszkarton, egy réteg',d:'12,5 mm',k:'gk',mm:12.5});S.fal.tot=n===2?'min. 29 cm':'min. 28 cm';S.valasz.tot=n===2?'15 cm':'12,5 cm';panel();api&&api.re()}
+function setGk(n,init){gkN=n;for(const k of['fal','valasz'])for(const l of S[k].l)if(l.k==='gk2'||(l.k==='gk'))Object.assign(l,n===2?{n:'RF gipszkarton, két réteg',d:'2 × 12,5 mm',k:'gk2',mm:25}:{n:'RF gipszkarton, egy réteg',d:'12,5 mm',k:'gk',mm:12.5});S.fal.tot=n===2?'min. 29 cm':'min. 28 cm';S.valasz.tot=n===2?'15 cm':'12,5 cm';if(!init){panel();api&&api.re()}}
 const S={
 fal:{tab:'Főfal',h:'Külső főfal',ax:'z',from:'Kívül',to:'Belül',tot:'min. 29 cm',u:'kb. 0,15',ul:'U-érték, W/m²K, 15% faaránnyal számítva',l:[
 L('Nemesvakolat','1,5 mm','render','#f4f1e8','A homlokzat színe és időjárásálló felülete.',{mm:1.5}),
@@ -101,6 +101,7 @@ valasz:{tab:'Válaszfal',h:'Válaszfal',ax:'z',from:'Egyik oldal',to:'Másik old
 L('KVH bordaváz szigeteléssel','100 mm','stud','#efd05c','5 × 10 cm-es KVH fa, közte 10 cm hang- és hőszigetelő üveggyapot.',{mm:100}),
 {...GK,t:'A fal másik oldala, vizes helyiségben impregnált lappal.'}]}
 };
+setGk(1,1);
 const $=i=>document.getElementById(i),keys=Object.keys(S);
 let mode='haz',sel=-1,spin=!matchMedia('(prefers-reduced-motion:reduce)').matches,api=null;
 function panel(){const sl=$('tabs').scrollLeft;
@@ -109,7 +110,7 @@ function panel(){const sl=$('tabs').scrollLeft;
  if(mode==='haz'){$('panel').innerHTML=`<div id="home"><h2>A sarkát kibontottuk</h2><p>A fal, a tető és a padló rétegei lépcsőzve látszanak. Húzza oldalra a házat a forgatáshoz, vagy koppintson egy szerkezetre a részletes rétegrendért.</p><ol style="margin-top:16px">${keys.map(k=>`<li><button data-m="${k}"><span class="n" style="background:${S[k].l[{fal:4,labazat:2,valasz:1}[k]||0].c}"></span><strong>${S[k].h}</strong><span class="d">${S[k].l.length} réteg</span></button></li>`).join('')}</ol><p class="note">(A végleges rétegrend a megállapodástól, a műszaki tartalomtól és a fűtés típusától függően változhat.)</p></div>`;return}
  const s=S[mode];
  $('panel').innerHTML=`<h2>${s.h}</h2>${s.tot?`<div class="sum"><div><b>${s.tot}</b><span>${s.tl||'teljes vastagság'}</span></div>${s.u?`<div class="u"><b>${s.u}</b><span>${s.ul}</span></div>`:''}</div>`:''}
- ${mode==='fal'||mode==='valasz'?`<div class="gk"><span>Gipszkarton${mode==='valasz'?' oldalanként':''}</span>${[1,2].map(n=>`<button data-gk="${n}" aria-pressed="${n===gkN}">${n} réteg</button>`).join('')}</div>`:''}<p class="ends">${s.from}</p><ol>${s.l.map((l,i)=>`<li><button data-i="${i}" class="${i===sel?'on':''}" aria-pressed="${i===sel}"><span class="n" style="background:${l.c}">${i+1}</span><strong>${l.n}</strong><span class="d">${l.d}</span><small>${l.t}</small></button></li>`).join('')}</ol><p class="ends" style="margin:0">${s.to}</p>
+ ${mode==='fal'||mode==='valasz'?`<div class="gk"><span style="flex-basis:100%">Gipszkarton${mode==='valasz'?' oldalanként':''}</span>${[1,2].map(n=>`<button data-gk="${n}" aria-pressed="${n===gkN}">${n} réteg, ${n===1?'alapár':'felár'}</button>`).join('')}</div>`:''}<p class="ends">${s.from}</p><ol>${s.l.map((l,i)=>`<li><button data-i="${i}" class="${i===sel?'on':''}" aria-pressed="${i===sel}"><span class="n" style="background:${l.c}">${i+1}</span><strong>${l.n}</strong><span class="d">${l.d}</span><small>${l.t}</small></button></li>`).join('')}</ol><p class="ends" style="margin:0">${s.to}</p>
  <p class="note">${s.note?s.note+' ':''}A „kb.” és „min.” jelű értékek tájékoztatók, a pontos rétegrendet a kiviteli terv rögzíti. (A végleges rétegrend a megállapodástól, a műszaki tartalomtól és a fűtés típusától függően változhat.)</p>`;
 }
 function setMode(m,push=1){mode=m;sel=-1;$('open').value=m==='haz'?0:70;panel();api&&api.mode();if(push&&!QS.has('beagyazva'))try{history.replaceState(null,'','#'+m)}catch(e){}}
