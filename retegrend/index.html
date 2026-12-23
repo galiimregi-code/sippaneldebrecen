@@ -33,6 +33,7 @@ header{padding:20px 16px 12px}
 #spin{min-height:44px;min-width:104px;padding:0 14px;border-radius:22px;border:1.5px solid #6fa0a9;font-weight:500}
 #panel{padding:22px 16px 32px}
 .sum{display:flex;flex-wrap:wrap;gap:4px 28px;margin:12px 0 4px}.sum div{line-height:1.25}.sum b{display:block;font-size:30px;line-height:1.1}.sum span{color:var(--soft);font-size:15px}
+.gk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}.gk span{font-weight:500;margin-right:4px}.gk button{min-height:44px;padding:0 13px;white-space:nowrap;border-radius:22px;background:#0a343e}.gk button[aria-pressed=true]{background:#fff;color:#0a343e;font-weight:500}
 .ends{color:var(--soft);font-size:15px;margin-top:12px}
 ol{list-style:none;margin:6px 0;padding:0}
 li button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:11px 8px;margin:0;border-top:1px solid var(--line);align-items:start}
@@ -55,6 +56,8 @@ li small{grid-column:2/-1;font-size:15px;line-height:1.4;color:var(--soft)}li .o
 <script>
 const L=(n,d,k,c,t,o={})=>({n,d,k,c,t,...o});
 const GK=L('RF gipszkarton, két réteg','2 × 12,5 mm','gk2','#e79a9a','',{mm:25});
+let gkN=2;
+function setGk(n){gkN=n;for(const k of['fal','valasz'])for(const l of S[k].l)if(l.k==='gk2'||(l.k==='gk'))Object.assign(l,n===2?{n:'RF gipszkarton, két réteg',d:'2 × 12,5 mm',k:'gk2',mm:25}:{n:'RF gipszkarton, egy réteg',d:'12,5 mm',k:'gk',mm:12.5});S.fal.tot=n===2?'min. 29 cm':'min. 28 cm';S.valasz.tot=n===2?'15 cm':'12,5 cm';panel();api&&api.re()}
 const S={
 fal:{tab:'Főfal',h:'Külső főfal',ax:'z',from:'Kívül',to:'Belül',tot:'min. 29 cm',u:'kb. 0,15',ul:'U-érték, W/m²K, 15% faaránnyal számítva',l:[
 L('Nemesvakolat','1,5 mm','render','#f4f1e8','A homlokzat színe és időjárásálló felülete.',{mm:1.5}),
@@ -66,7 +69,7 @@ L('MgO lap','10 mm','mgo','#e9e0c8','A panel belső kérge. A két lappal és a 
 L('Párazáró fólia','','vap','#a9d3e6','A belső pára nem jut a szerkezetbe.',{mm:3}),
 L('Párnafa, ahol kell','30 mm','batH','#c98f55','A villany- és vízvezetékek helyén, hogy a vezeték ne vágjon a panelbe.',{mm:30}),
 {...GK,t:'Tűzgátló belső burkolat, glettelve és festve.'}],
-note:'A teljes vastagság párnafa nélkül értendő, azzal együtt min. 32 cm. Kérhető hagyományos OSB SIP panellel is, ott kívül-belül 1,25 cm-es OSB lap van az MgO helyett, a homlokzati szigetelés pedig kőzetgyapot.'},
+note:'A teljes vastagság párnafa nélkül értendő, azzal együtt 3 cm-rel több. Kérhető hagyományos OSB SIP panellel is, ott kívül-belül 1,25 cm-es OSB lap van az MgO helyett, a homlokzati szigetelés pedig kőzetgyapot.'},
 labazat:{tab:'Lábazat',h:'Lábazat',ax:'z',from:'Kívül',to:'Belül',l:[
 L('Lábazati vakolat','kb. 2 mm','plin','#a89f90','Fröccsenő víznek és kopásnak ellenálló felület.',{mm:2}),
 L('Hálózás ragasztóban','kb. 5 mm','base','#b9b7b0','Üvegszövet háló, a homlokzatival azonos.',{mm:5}),
@@ -89,9 +92,9 @@ L('Burkolat','kb. 10 mm','wood','#b98252','Laminált parketta a szobákban, jár
 L('Aljzatkiegyenlítő','kb. 3 mm','lev','#d3d0c6','Önterülő réteg, sík alapot ad a burkolatnak.',{mm:4}),
 L('Esztrich vashálóval','70–80 mm','screed','#a9aaa6','Padlófűtésnél a fűtéscső ebbe kerül.',{mm:75}),
 L('Hőtükrös párazáró fólia','','mirror','#d5dde0','Elválasztja a nedves betont a szigeteléstől.',{mm:4}),
-L('XPS hőszigetelés','min. 150 mm','xps','#8fcab4','Lépésálló, a vastagsága a fűtés módjától függ.',{mm:150}),
+L('Lépésálló hőszigetelés','min. 100 mm','xps','#8fcab4','XPS vagy lépésálló polisztirol. A vastagsága a fűtés módjától függően több is lehet.',{mm:100}),
 L('Talajnedvesség elleni szigetelés','kb. 4 mm','bit','#2c3033','Bitumenes lemez a szerelőbetonon.',{mm:4}),
-L('Szerelőbeton','kb. 12 cm','conc','#8d908d','Vasalt lemez, a vastagságát a statikus adja meg.',{mm:120}),
+L('Szerelőbeton','10 cm','conc','#8d908d','Hegesztett hálóval vasalt lemez.',{mm:100}),
 L('Tömörített kavicságy','kb. 15 cm','grav','#9a8b74','Megszakítja a talajnedvesség felszívódását.',{mm:150})]},
 valasz:{tab:'Válaszfal',h:'Válaszfal',ax:'z',from:'Egyik oldal',to:'Másik oldal',tot:'15 cm',l:[
 {...GK,t:'Glettelve, festve vagy csempézve.'},
@@ -106,12 +109,12 @@ function panel(){const sl=$('tabs').scrollLeft;
  if(mode==='haz'){$('panel').innerHTML=`<div id="home"><h2>A sarkát kibontottuk</h2><p>A fal, a tető és a padló rétegei lépcsőzve látszanak. Húzza oldalra a házat a forgatáshoz, vagy koppintson egy szerkezetre a részletes rétegrendért.</p><ol style="margin-top:16px">${keys.map(k=>`<li><button data-m="${k}"><span class="n" style="background:${S[k].l[{fal:4,labazat:2,valasz:1}[k]||0].c}"></span><strong>${S[k].h}</strong><span class="d">${S[k].l.length} réteg</span></button></li>`).join('')}</ol><p class="note">(A végleges rétegrend a megállapodástól, a műszaki tartalomtól és a fűtés típusától függően változhat.)</p></div>`;return}
  const s=S[mode];
  $('panel').innerHTML=`<h2>${s.h}</h2>${s.tot?`<div class="sum"><div><b>${s.tot}</b><span>${s.tl||'teljes vastagság'}</span></div>${s.u?`<div class="u"><b>${s.u}</b><span>${s.ul}</span></div>`:''}</div>`:''}
- <p class="ends">${s.from}</p><ol>${s.l.map((l,i)=>`<li><button data-i="${i}" class="${i===sel?'on':''}" aria-pressed="${i===sel}"><span class="n" style="background:${l.c}">${i+1}</span><strong>${l.n}</strong><span class="d">${l.d}</span><small>${l.t}</small></button></li>`).join('')}</ol><p class="ends" style="margin:0">${s.to}</p>
+ ${mode==='fal'||mode==='valasz'?`<div class="gk"><span>Gipszkarton${mode==='valasz'?' oldalanként':''}</span>${[1,2].map(n=>`<button data-gk="${n}" aria-pressed="${n===gkN}">${n} réteg</button>`).join('')}</div>`:''}<p class="ends">${s.from}</p><ol>${s.l.map((l,i)=>`<li><button data-i="${i}" class="${i===sel?'on':''}" aria-pressed="${i===sel}"><span class="n" style="background:${l.c}">${i+1}</span><strong>${l.n}</strong><span class="d">${l.d}</span><small>${l.t}</small></button></li>`).join('')}</ol><p class="ends" style="margin:0">${s.to}</p>
  <p class="note">${s.note?s.note+' ':''}A „kb.” és „min.” jelű értékek tájékoztatók, a pontos rétegrendet a kiviteli terv rögzíti. (A végleges rétegrend a megállapodástól, a műszaki tartalomtól és a fűtés típusától függően változhat.)</p>`;
 }
 function setMode(m,push=1){mode=m;sel=-1;$('open').value=m==='haz'?0:70;panel();api&&api.mode();if(push&&!QS.has('beagyazva'))try{history.replaceState(null,'','#'+m)}catch(e){}}
 function setSel(i){sel=sel===i?-1:i;document.querySelectorAll('#panel [data-i]').forEach(b=>{const o=+b.dataset.i===sel;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});api&&api.sel()}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)setMode(b.dataset.m);else if(b.dataset.i)setSel(+b.dataset.i)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gk)setGk(+b.dataset.gk);else if(b.dataset.m)setMode(b.dataset.m);else if(b.dataset.i)setSel(+b.dataset.i)});
 const sp=()=>$('spin').textContent=spin?'Megállítás':'Forgatás';$('spin').onclick=()=>{spin=!spin;sp()};sp();
 const h0=location.hash.slice(1)||QS.get('nezet')||'';if(S[h0])mode=h0,$('open').value=70;panel();
 if(QS.has('beagyazva')&&parent!==self){const mm=document.querySelector('main');let hh=0;const send=()=>{const h=Math.ceil(mm.getBoundingClientRect().height);if(h&&h!==hh){hh=h;parent.postMessage({gvgRetegrend:h},'*')}};const rs=new ResizeObserver(send);rs.observe(mm);send()}
@@ -184,7 +187,7 @@ gable(1);gable(-1);
 // koszorúgerenda a kibontott nyílás fölött
 house.add(bx(mat.wd,2.7,.078,.14,3.36,2.68,D-.19),bx(mat.wd,2.7,.078,.14,3.36,2.6,D-.19),bx(mat.wd,.08,2.56,.14,3.24,1.28,D-.19));
 // padló rétegek
-const fl=[['wood',.02,1.2],['lev',.01,1.45],['screed',.07,1.8],['mirror',.008,2.1],['xps',.15,2.55],['bit',.008,2.95],['conc',.14,3.74]];
+const fl=[['wood',.02,1.2],['lev',.01,1.45],['screed',.07,1.8],['mirror',.008,2.1],['xps',.1,2.55],['bit',.008,2.95],['conc',.14,3.74]];
 {let y=0;fl.forEach(([k,d,z],i)=>{y-=d;const s=new T.Shape(),f=i>5?3.73:3.44,x=W-(i>5?.02:.32);s.moveTo(-x,3.44);s.lineTo(x,3.44);s.lineTo(x,-z);s.lineTo(3.2,-z);s.lineTo(3.2,-f);s.lineTo(-x,-f);s.closePath();const g=ext(s,d);g.rotateX(-Math.PI/2);const o=mesh(g,mat[k],0,y,0);house.add(o);mv(o,0,-i*.15,0)})}
 // lábazat, föld, kert
 const site=grp(house);mv(site,0,-1.15,0);
@@ -263,7 +266,7 @@ const ray=new T.Raycaster();
 cvs.addEventListener('pointerup',e=>{const t=drag;drag=null;if(!t||t.d>8||mode==='haz')return;const r=cvs.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const h=ray.intersectObjects(sample.children,true)[0];if(h){let o=h.object;while(o.parent!==sample)o=o.parent;setSel(lay.findIndex(l=>l.g===o))}});
 cvs.addEventListener('pointercancel',()=>drag=null);
 $('open').addEventListener('input',e=>{openT=e.target.value/100});
-api={mode(){openT=$('open').value/100;open=0;yaw=mode==='haz'?.62:S[mode].ax==='z'?.85:.6;pit=mode==='haz'?.3:.36;build()},sel:sty};
+api={mode(){openT=$('open').value/100;open=0;yaw=mode==='haz'?.62:S[mode].ax==='z'?.85:.6;pit=mode==='haz'?.3:.36;build()},sel:sty,re(){sel=-1;build()}};
 const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(stage);
 let last=0;function tick(t){requestAnimationFrame(tick);if(window.STOP)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(!vis)return;
  if(spin&&!drag){yaw+=dt*.28;need=1}if(Math.abs(openT-open)>.002){open+=(openT-open)*Math.min(1,dt*6);place()}if(need){need=0;frame()}}
